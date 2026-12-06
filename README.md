@@ -74,7 +74,7 @@ The project separates backend and frontend testing responsibilities:
 ### Clone the repository
 
 ```bash
-git clone [https://github.com/glberton/e2e_web_api_playwright.git](https://github.com/glberton/e2e_web_api_playwright.git)
+git clone https://github.com/glberton/e2e_web_api_playwright.git
 ```
 
 ### Create and activate a virtual environment
