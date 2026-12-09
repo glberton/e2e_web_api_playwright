@@ -40,6 +40,8 @@ jobs:
       image: mcr.microsoft.com/playwright/python:v1.65.3
 
     env:
+      HOME: /root
+      DOCKER_CONFIG: /tmp/docker
       APP_BASE_URL: ${{ vars.APP_BASE_URL || 'https://practice.expandtesting.com' }}
       TEST_USERNAME: ${{ secrets.TEST_USERNAME || 'practice' }}
       TEST_PASSWORD: ${{ secrets.TEST_PASSWORD || 'SuperSecretPassword!' }}
