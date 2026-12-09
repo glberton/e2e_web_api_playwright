@@ -16,13 +16,24 @@ on:
           - All
           - Backend
           - Frontend
+      browser:
+        description: "Browser for frontend tests"
+        required: true
+        default: "chromium"
+        type: choice
+        options:
+          - chromium
+          - firefox
+          - webkit
 
 permissions:
   contents: read
 
 jobs:
   tests:
-    name: Tests using the official Playwright container
+    name: >-
+      Tests - Playwright container (${{ inputs.browser || vars.BROWSER || 'chromium' }}) -
+      (${{ inputs.test_type || vars.TEST_TYPE || 'All' }})
     runs-on: ubuntu-latest
     timeout-minutes: 8
     container:
@@ -32,6 +43,8 @@ jobs:
       APP_BASE_URL: ${{ vars.APP_BASE_URL || 'https://practice.expandtesting.com' }}
       TEST_USERNAME: ${{ secrets.TEST_USERNAME || 'practice' }}
       TEST_PASSWORD: ${{ secrets.TEST_PASSWORD || 'SuperSecretPassword!' }}
+      BROWSER: ${{ inputs.browser || vars.BROWSER || 'chromium' }}
+      TEST_TYPE: ${{ inputs.test_type || vars.TEST_TYPE || 'All' }}
 
     steps:
       - name: Checkout repository
@@ -43,14 +56,14 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run pytest
-        env:
-          TEST_TYPE: ${{ inputs.test_type || 'All' }}
-        run: pytest --test_type="${TEST_TYPE}"
+        run: |
+          pytest --test_type="${TEST_TYPE}" --browser="${BROWSER}" --app_base_url="${APP_BASE_URL}" \
+            --username="${TEST_USERNAME}" --password="${TEST_PASSWORD}"
 
       - name: Upload HTML test report
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-html-report-${{ inputs.test_type || 'All' }}
+          name: playwright-html-report-${{ env.TEST_TYPE }}-${{ github.run_id }}
           path: reports/
           retention-days: 7

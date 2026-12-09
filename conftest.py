@@ -35,7 +35,7 @@ def pytest_collection_modifyitems(config, items):
     if test_type == "All":
         return
 
-    target_marker = test_type.lower()  # "backend" ou "frontend"
+    target_marker = test_type.lower()  # "backend" or "frontend"
     selected = []
     deselected = []
 
@@ -52,7 +52,7 @@ def pytest_collection_modifyitems(config, items):
 
 @pytest.fixture(autouse=True)
 def block_ads(page):
-    # Bloqueia scripts e requisições comuns de redes de anúncios
+    # Blocks scripts and requests from common ad networks
     ad_patterns = ["**/*googlesyndication*", "**/*doubleclick*", "**/*adservice*"]
     for pattern in ad_patterns:
         page.route(pattern, lambda route: route.abort())
